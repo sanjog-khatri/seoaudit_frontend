@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 // Matches the backend exactly: POST /api/audit -> { url }
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const BASE_URL = import.meta.env.VITE_API_URL 
 
 export async function runAudit(url) {
   try {
