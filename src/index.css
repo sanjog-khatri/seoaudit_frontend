@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink dark:bg-ink dark:text-paper font-sans transition-colors duration-300;
+}
+
+/* Ledger-style ruled background for the hero strip */
+.ledger-bg {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(18, 22, 27, 0.06) 36px
+  );
+}
+.dark .ledger-bg {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(238, 241, 242, 0.06) 36px
+  );
+}
+
+/* Hand-stamped, slightly irregular circle/rect used for the grade badge */
+.wobble-ring {
+  border-radius: 49% 51% 48% 52% / 52% 48% 53% 47%;
+}
+
+/* Visible keyboard focus, kept simple and consistent everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #3a5fc4;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stamp-in,
+  .animate-scan-sweep {
+    animation: none !important;
+  }
+}
